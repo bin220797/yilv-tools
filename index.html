@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一缕阳光bi · 免费工具资源库｜能查、能看、能下</title>
+<meta name="description" content="一缕阳光bi第16–40期免费好用工具合集：搜得到、每期文字教程照着做、站内能看B站视频、下载直达官方。GitHub下载慢、C盘清理、PDF、抠图、证件照、重复文件等痛点救急，先存着卡了照做。">
+<meta name="keywords" content="免费工具,开源工具,GitHub下载慢,C盘清理,PDF工具,抠图,证件照,一缕阳光bi">
+<link rel="canonical" href="https://tools.bin220797.top/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="一缕阳光bi">
+<meta property="og:title" content="一缕阳光bi · 免费工具资源库">
+<meta property="og:description" content="第16–40期工具都在这里：搜得到、站内能看教程、下载直达官方。先存着，卡了照做。">
+<meta property="og:url" content="https://tools.bin220797.top/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="一缕阳光bi · 免费工具资源库">
+<meta name="twitter:description" content="搜得到、站内能看教程、下载直达官方。先存着，卡了照做。">
+<meta name="theme-color" content="#fff7e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='%23f59e0b'/%3E%3Cg stroke='%23f59e0b' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M50 4v14M50 82v14M4 50h14M82 50h14M17 17l10 10M73 73l10 10M83 17L73 27M27 73L17 83'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+ --paper:#fff7e8;--paper2:#fffdf7;--ink:#292018;--ink2:#6f6152;--ink3:#a08b74;
+ --amber:#f59e0b;--amber-d:#d97706;--orange:#ea580c;--line:#f0e2c8;--line2:#e7d5b5;
+ --card:#fffdf8;--shadow:0 2px 6px rgba(146,96,20,.07),0 14px 34px -18px rgba(146,96,20,.35);
+ --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:
+ radial-gradient(1100px 520px at 85% -160px,#ffe3ae 0,transparent 60%),
+ radial-gradient(800px 460px at -10% 240px,#ffedd0 0,transparent 55%),
+ var(--paper);
+ font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:auto;padding:0 18px}
+/* ---------- 头图 / 品牌区 ---------- */
+.hero{position:relative;overflow:hidden;margin:18px auto 0;border-radius:28px;color:#fff;
+ background:linear-gradient(128deg,#b45309 0%,#ea580c 46%,#f59e0b 100%);
+ box-shadow:0 24px 48px -22px rgba(194,94,10,.65);padding:34px 30px 28px}
+.hero::before{content:"";position:absolute;right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;
+ background:radial-gradient(circle,#fff8 0,#ffffff33 42%,transparent 68%)}
+.hero::after{content:"";position:absolute;right:36px;bottom:-130px;width:230px;height:230px;border-radius:50%;
+ border:34px solid #ffffff22}
+.hero>*{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}
+.sun{flex:0 0 auto;width:46px;height:46px;border-radius:15px;background:#fff;display:grid;place-items:center;
+ box-shadow:0 8px 20px -6px #0006}
+.sun svg{width:30px;height:30px}
+.brand small{display:block;font-weight:600;opacity:.88;letter-spacing:.14em;font-size:11px;margin-top:2px}
+.hero h1{margin:20px 0 8px;font-size:clamp(30px,6vw,46px);line-height:1.14;font-weight:900;letter-spacing:.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,#ffffff59 62%);padding:0 2px}
+.hero .lede{margin:0;max-width:640px;line-height:1.75;font-size:15.5px;color:#fff3e0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stat{background:#ffffff26;border:1px solid #ffffff45;border-radius:16px;padding:10px 16px;backdrop-filter:blur(4px)}
+.stat b{display:block;font-size:21px;line-height:1.15}
+.stat span{font-size:12px;opacity:.9;letter-spacing:.06em}
+.rescue{margin-top:18px;background:#7c2d12cc;border:1px solid #ffffff38;border-radius:16px;
+ padding:13px 16px;line-height:1.7;font-size:14px;color:#ffedd5;max-width:760px}
+.rescue b{color:#fff}
+.rescue a{color:#fde68a;font-weight:800;text-decoration:none;border-bottom:2px solid #fde68a88}
+/* ---------- 搜索 / 分类（吸顶） ---------- */
+.bar{position:sticky;top:0;z-index:20;margin:16px -18px 0;padding:12px 18px 10px;
+ background:linear-gradient(180deg,#fff7e8f5,#fff7e8e8);backdrop-filter:blur(10px);
+ border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.stuck{border-bottom-color:var(--line)}
+.search{position:relative;max-width:1060px;margin:auto}
+.search svg{position:absolute;left:18px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--ink3);pointer-events:none}
+input{width:100%;padding:16px 46px 16px 48px;border-radius:999px;border:2px solid var(--line2);
+ background:#fff;color:var(--ink);font-size:16px;outline:none;box-shadow:var(--shadow);appearance:none}
+input::placeholder{color:var(--ink3)}
+input:focus{border-color:var(--amber);box-shadow:0 0 0 5px #f59e0b26}
+.clear{position:absolute;right:8px;top:50%;translate:0 -50%;width:34px;height:34px;border:0;border-radius:50%;
+ background:#fef3c7;color:var(--amber-d);font-size:17px;font-weight:800;cursor:pointer;display:none}
+.clear.show{display:block}
+.quick{display:flex;gap:8px;align-items:center;margin:12px auto 0;max-width:1060px;overflow-x:auto;
+ scrollbar-width:none;padding-bottom:2px}
+.quick::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.quick .lab{flex:0 0 auto;font-size:12.5px;color:var(--ink2);font-weight:700;letter-spacing:.05em}
+.qbtn{flex:0 0 auto;border:1px dashed var(--line2);background:#fffdf7;color:var(--ink2);
+ border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer}
+.qbtn:active{background:#fef3c7}
+.chips{display:flex;gap:9px;margin:10px auto 0;max-width:1060px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:7px;border:1.5px solid var(--line2);background:#fff;
+ color:var(--ink2);border-radius:999px;padding:9px 16px;font-size:14.5px;font-weight:600;cursor:pointer;
+ transition:background .18s,color .18s,border-color .18s,transform .12s}
+.chip:active{transform:scale(.96)}
+.chip .n{font-size:11.5px;background:#fef3c7;color:var(--amber-d);border-radius:999px;padding:1px 7px;font-weight:800}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff7e8}
+.chip.on .n{background:var(--amber);color:#451a03}
+.count{max-width:1060px;margin:6px auto 0;font-size:13px;color:var(--ink3)}
+.count b{color:var(--amber-d)}
+/* ---------- 卡片 ---------- */
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(318px,1fr));gap:18px;padding:18px 0 44px}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
+ border-radius:var(--r);padding:20px 20px 18px;display:flex;flex-direction:column;gap:9px;
+ box-shadow:var(--shadow);animation:rise .45s both}
+@keyframes rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--cat,#f59e0b)}
+.epghost{position:absolute;right:10px;top:12px;font-size:56px;font-weight:900;line-height:1;
+ color:#f59e0b14;letter-spacing:-.03em;pointer-events:none;font-variant-numeric:tabular-nums}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative}
+.ep{background:var(--ink);color:#fde68a;font-weight:800;font-size:12.5px;border-radius:8px;padding:4px 9px;letter-spacing:.04em}
+.cat{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.cat i{width:8px;height:8px;border-radius:50%;background:var(--cat,#f59e0b)}
+.stars{margin-left:auto;color:var(--amber);font-size:14px;letter-spacing:2px;white-space:nowrap}
+.stars .off{color:#e7d5b5}
+.stars b{color:var(--amber-d);letter-spacing:0;font-size:12.5px;margin-left:3px}
+.card h2{margin:2px 0 0;font-size:20px;line-height:1.38;font-weight:850;position:relative}
+.desc{margin:0;color:#4c3f30;line-height:1.72;font-size:14.5px}
+.weak{margin:0;background:#fff7e8;border:1px dashed var(--line2);border-radius:13px;
+ padding:10px 13px;color:#8a6a3b;line-height:1.65;font-size:13.5px}
+.weak b{color:var(--orange)}
+
+.tut{border:1.5px solid #f3d9a4;background:linear-gradient(180deg,#fffaf0,#fffdf7);border-radius:16px;overflow:hidden}
+.tut-head{width:100%;border:0;background:none;text-align:left;font:inherit;list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:13px 14px;font-weight:850;font-size:14.5px;line-height:1.35;color:#92400e;user-select:none}
+.tut-head .book{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;display:grid;place-items:center;font-size:16px}
+.tut-head .tt{flex:1}.tut-head .hint{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--ink3);white-space:nowrap}
+.tut-head .chev{transition:transform .2s;color:var(--amber-d);font-weight:900}
+.tut.open .tut-head{border-bottom:1px dashed var(--line2)}
+.tut.open .chev{transform:rotate(180deg)}
+.tut-body{display:none}.tut.open .tut-body{display:block}
+.tut ol{margin:0;padding:13px 15px 15px;list-style:none;display:flex;flex-direction:column;gap:11px;counter-reset:step}
+.tut li{position:relative;padding-left:38px;line-height:1.68;font-size:14.5px;color:#4c3f30;counter-increment:step}
+.tut li::before{content:counter(step);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fde68a;font-weight:850;font-size:13.5px;display:grid;place-items:center}
+.tut .foot{margin:0;padding:0 15px 14px 53px;font-size:12.5px;color:var(--ink3);line-height:1.6}
+.note{margin:0;color:var(--ink2);line-height:1.65;font-size:13.5px}
+.platsrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}.plat{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid #e5d5b8;background:#fff8ec;color:#7a5a1e;text-decoration:none}.plat b{color:#b45309}.plat.review{border-style:dashed}.plat.unknown{opacity:.65}
+.bvrow{display:flex;align-items:center;gap:8px;color:var(--ink3);font-size:12px;
+ font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.bvrow::after{content:"";flex:1;border-top:1px dotted var(--line2)}
+.actions{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;gap:9px}
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;
+ padding:14px 12px;font-size:15px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;
+ border:1.5px solid transparent;transition:transform .12s,filter .15s,background .15s;line-height:1.35}
+.btn:active{transform:scale(.975)}
+.btn svg{width:17px;height:17px;flex:0 0 auto}
+.dl{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;box-shadow:0 12px 22px -12px #ea580ccc}
+.dl:hover{filter:brightness(1.06)}
+.dl[disabled]{background:#efe4cf;color:#a08b74;box-shadow:none;cursor:not-allowed}
+.subrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.subrow.three{grid-template-columns:1fr 1fr 1fr}
+.ghost{background:#fff;border-color:var(--line2);color:var(--ink);padding:11px 6px;font-size:13.5px;font-weight:700}
+.ghost:hover{border-color:var(--amber);color:var(--amber-d)}
+.ghost.playing{background:var(--ink);color:#fde68a;border-color:var(--ink)}
+.player{display:none}
+.player.open{display:block;animation:rise .3s both}
+.player iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000;display:block}
+/* ---------- 空状态 / 页脚 ---------- */
+.empty{grid-column:1/-1;text-align:center;padding:60px 18px 66px;background:var(--card);
+ border:1.5px dashed var(--line2);border-radius:var(--r)}
+.empty .big{font-size:46px;line-height:1}
+.empty h3{margin:14px 0 6px;font-size:19px}
+.empty p{margin:0 auto;color:var(--ink2);line-height:1.75;max-width:440px;font-size:14.5px}
+.empty button{margin-top:18px;border:0;border-radius:999px;padding:12px 26px;font-size:15px;font-weight:800;
+ background:var(--ink);color:#fde68a;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--ink2);font-size:13.5px;line-height:1.9}
+footer .cols{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between}
+footer b{color:var(--ink)}
+footer a{color:var(--amber-d);font-weight:700;text-decoration:none}
+.plats{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.plats span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:12.5px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));translate:-50% 90px;
+ background:var(--ink);color:#fde68a;font-weight:700;padding:13px 22px;border-radius:999px;
+ transition:translate .28s cubic-bezier(.2,.9,.3,1.2);z-index:50;max-width:92vw;text-align:center;
+ box-shadow:0 16px 34px -12px #0009;font-size:14.5px;word-break:break-all}
+#toast.show{translate:-50% 0}
+#top{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;
+ border-radius:50%;border:1px solid var(--line2);background:#fff;color:var(--amber-d);font-size:19px;font-weight:900;
+ box-shadow:var(--shadow);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+#top.show{opacity:1;pointer-events:auto}
+@media(max-width:560px){
+ .wrap{padding:0 14px}
+ .hero{margin-top:12px;border-radius:24px;padding:26px 22px 22px}
+ .bar{margin:12px -14px 0;padding:10px 14px 8px}
+ main{grid-template-columns:1fr;gap:15px;padding-top:14px}
+ .card{padding:18px 17px 16px}
+ .stat{padding:8px 13px}.stat b{font-size:18px}
+ .subrow.three{grid-template-columns:1fr 1fr 1fr}
+ .ghost{font-size:13px;padding:12px 4px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="wrap">
+<header class="hero">
+ <div class="brand"><span class="sun" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="26" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="9" stroke-linecap="round"><path d="M50 6v13M50 81v13M6 50h13M81 50h13M19 19l9 9M72 72l9 9M81 19l-9 9M28 72l-9 9"/></g></svg></span>
+ <span>一缕阳光 bi<small>每天一个免费好用工具</small></span></div>
+ <h1>卡住了？<em>先来这里查</em></h1>
+ <p class="lede">第16–40期讲过的工具全收在这里：<b>搜得到、每期有文字教程照着做、站内能看视频、下载直达官方</b>。不用翻视频找链接，先存着，卡了照做。</p>
+ <div class="stats">
+  <div class="stat"><b id="stEp">23 期</b><span>工具合集</span></div>
+  <div class="stat"><b>全免费</b><span>只推免费好用</span></div>
+  <div class="stat"><b>官方直达</b><span>不去第三方下载站</span></div>
+  <div class="stat"><b>短板照实</b><span>每期都写清坑</span></div>
+ </div>
+ <div class="rescue"><b>下载打不开先看这里：</b>GitHub 类链接国内不一定直达（本站核验的是链接真实存在）。先看 <a href="#ep20">第20期 GitHub下载加速</a> 和 <a href="#ep37">第37期 WARP</a> 讲的办法，再回来下。</div>
+</header>
+
+<div class="bar" id="bar">
+ <div class="search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+  <input id="q" type="search" placeholder="查工具：名字 / 期数 / BV号 / 痛点词，如 重复文件、抠图、C盘" autocomplete="off" aria-label="搜索工具">
+  <button class="clear" id="clear" aria-label="清空搜索">×</button>
+ </div>
+ <div class="quick" id="quick"><span class="lab">常查痛点</span></div>
+ <div class="chips" id="chips" role="tablist" aria-label="分类筛选"></div>
+ <p class="count" id="count"></p>
+</div>
+
+<main id="list"></main>
+
+<footer>
+ <div class="cols">
+  <div><b>一缕阳光 bi · 工具资源库</b><br>更新至第40期（2026-12-26）。星级和短板按每期视频实测口径，下载链接逐条核验过；只认官方地址，别下改版包。</div>
+  <div><b>同名账号</b><div class="plats"><span>B站 一缕阳光bi</span><span>抖音 22762247300</span><span>快手 4242318031</span><span>视频号 一缕阳光bi</span></div>
+  <div style="margin-top:8px"><a href="https://space.bilibili.com/518555953" target="_blank" rel="noopener">去B站主页看全部视频 →</a></div></div>
+ </div>
+</footer>
+</div>
+<div id="toast" role="status"></div>
+<button id="top" aria-label="回到顶部">↑</button>
+<script src="data.js?v=20261226c" defer></script>
+<script defer>
+addEventListener('DOMContentLoaded',()=>{
+const data=window.TOOLS||[],$=id=>document.getElementById(id);
+const list=$('list'),q=$('q'),chips=$('chips'),count=$('count'),toast=$('toast'),clearBtn=$('clear');
+let curCat='全部',timer;
+const CATCOLOR={'下载加速':'#ea580c','文件处理':'#0891b2','电脑急救':'#dc2626','AI免费工具':'#7c3aed','生活实用':'#16a34a'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('stEp').textContent=data.length+' 期';
+/* 分类 */
+const cats=['全部',...new Set(data.map(d=>d.cat))];
+chips.innerHTML=cats.map(c=>{
+ const n=c==='全部'?data.length:data.filter(d=>d.cat===c).length;
+ return `<button class="chip${c===curCat?' on':''}" data-cat="${esc(c)}" role="tab">${esc(c)}<span class="n">${n}</span></button>`;}).join('');
+chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;curCat=b.dataset.cat;
+ chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+ b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});render();};
+/* 常查痛点 */
+const QUICK=['GitHub下载慢','C盘满了','抠图','证件照','重复文件','PDF','生日','传文件'];
+$('quick').insertAdjacentHTML('beforeend',QUICK.map(w=>`<button class="qbtn" data-q="${esc(w)}">${esc(w)}</button>`).join(''));
+$('quick').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;
+ q.value=b.dataset.q;curCat='全部';
+ chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.cat==='全部'));
+ render();$('bar').scrollIntoView({behavior:'smooth'});};
+function showToast(t){toast.textContent=t;toast.classList.add('show');clearTimeout(timer);
+ timer=setTimeout(()=>toast.classList.remove('show'),2400);}
+async function copyText(t){try{await navigator.clipboard.writeText(t);showToast('已复制：'+t);}
+ catch{const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();
+  try{document.execCommand('copy');showToast('已复制：'+t);}catch{showToast('复制失败，长按手动复制：'+t);}ta.remove();}}
+const hay=d=>(d._h??=(d.name+' 第'+d.ep+'期 '+d.ep+' '+d.bv+' '+d.cat+' '+d.desc+' '+(d.kw||'')+' '+((d.tutorial||[]).join(' '))).toLowerCase());
+const ico={
+ dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+ ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 11 13"/><path d="M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>',
+ copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>'};
+function card(d,i){
+ const stars=d.stars?`<span class="stars" title="推荐 ${d.stars} 星">${'★'.repeat(d.stars)}<span class="off">${'☆'.repeat(5-d.stars)}</span><b>${d.stars}星</b></span>`:'';
+ const dl=d.dl?`<a class="btn dl" href="${esc(d.dl)}" target="_blank" rel="noopener">${ico.dl}${esc(d.dlLabel)}</a>`
+              :`<button class="btn dl" disabled>${esc(d.dlLabel)}</button>`;
+ const subs=[`<button class="btn ghost" data-watch="${esc(d.bv)}">${ico.play}站内看教程</button>`,
+  `<a class="btn ghost" href="https://www.bilibili.com/video/${esc(d.bv)}" target="_blank" rel="noopener">${ico.ext}去B站看</a>`];
+ if(d.dl2)subs.push(`<a class="btn ghost" href="${esc(d.dl2)}" target="_blank" rel="noopener">${ico.dl}${esc(d.dl2Label)}</a>`);
+ const cv=d.copyText||d.dl;
+ if(cv)subs.push(`<button class="btn ghost" data-copy="${esc(cv)}">${ico.copy}${esc(d.copyLabel||'复制地址')}</button>`);
+ return `<article class="card" id="ep${d.ep}" style="--cat:${CATCOLOR[d.cat]||'#f59e0b'};animation-delay:${Math.min(i,11)*45}ms">
+ <span class="epghost" aria-hidden="true">${d.ep}</span>
+ <div class="meta"><span class="ep">第${d.ep}期</span><span class="cat"><i></i>${esc(d.cat)}</span>${stars}</div>
+ <h2>${esc(d.name)}</h2>
+ <p class="desc">${esc(d.desc)}</p>
+ <p class="weak"><b>短板照实：</b>${esc(d.weak)}</p>
+ ${d.note?`<p class="note">${esc(d.note)}</p>`:''}
+ ${d.plats?`<div class="platsrow">${d.plats.map(pl=>pl.url?`<a class="plat${pl.status==='审核中'?' review':''}" href="${esc(pl.url)}" target="_blank" rel="noopener">${esc(pl.name)} <b>${esc(pl.status)}</b></a>`:`<span class="plat unknown">${esc(pl.name)} <b>${esc(pl.status)}</b></span>`).join('')}</div>`:''}
+ ${d.tutorial?`<div class="tut"><button type="button" class="tut-head" data-tut aria-expanded="false"><span class="book">📖</span><span class="tt">文字教程：照着做</span><span class="hint">下载·使用 ${d.tutorial.length}步 · 点开</span><span class="chev">▾</span></button><div class="tut-body"><ol>${d.tutorial.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="foot">步骤按本期视频整理，界面细节以视频为准；下载只认下面官方按钮。</p></div></div>`:''}
+ <div class="bvrow">${esc(d.bv)}</div>
+ <div class="actions">${dl}<div class="subrow${subs.length>2?' three':''}">${subs.join('')}</div>
+ <div class="player" id="p-${esc(d.bv)}"></div></div></article>`;}
+function render(){
+ const s=q.value.trim().toLowerCase(),words=s?s.split(/\s+/):[];
+ const hits=data.filter(d=>(curCat==='全部'||d.cat===curCat)&&words.every(w=>hay(d).includes(w)));
+ clearBtn.classList.toggle('show',!!q.value);
+ count.innerHTML=(s||curCat!=='全部')
+  ?`找到 <b>${hits.length}</b> 期${curCat!=='全部'?' · '+esc(curCat):''}${s?' · “'+esc(q.value.trim())+'”':''}`
+  :`共 <b>${data.length}</b> 期，点「站内看教程」直接在本站看，不用跳走`;
+ list.innerHTML=hits.length?hits.map(card).join('')
+  :`<div class="empty"><div class="big">🔍</div><h3>没查到「${esc(q.value.trim())}」</h3>
+    <p>换个说法试试：工具名、期数、BV号，或痛点词——比如「重复文件」「抠图」「生日」「C盘」。</p>
+    <button id="reset">看全部 ${data.length} 期</button></div>`;
+ const r=$('reset');if(r)r.onclick=()=>{q.value='';curCat='全部';
+  chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.cat==='全部'));render();};}
+list.onclick=e=>{
+ const th=e.target.closest('[data-tut]');
+ if(th){const box=th.closest('.tut'),open=box.classList.toggle('open');th.setAttribute('aria-expanded',open);const h=th.querySelector('.hint');if(h)h.textContent=h.textContent.replace(open?'点开':'点收起',open?'点收起':'点开');return;}
+ const w=e.target.closest('[data-watch]');
+ if(w){const bv=w.dataset.watch,box=$('p-'+bv),open=box.classList.toggle('open');
+  box.innerHTML=open?`<iframe loading="lazy" src="https://player.bilibili.com/player.html?bvid=${bv}&page=1&high_quality=1&danmaku=0" allowfullscreen scrolling="no" title="教程视频"></iframe>`:'';
+  w.innerHTML=open?'收起教程':ico.play+'站内看教程';w.classList.toggle('playing',open);return;}
+ const c=e.target.closest('[data-copy]');if(c)copyText(c.dataset.copy);};
+let deb;q.oninput=()=>{clearTimeout(deb);deb=setTimeout(render,110);};
+clearBtn.onclick=()=>{q.value='';render();q.focus();};
+/* 吸顶阴影 + 回顶部 */
+const bar=$('bar'),topBtn=$('top');
+addEventListener('scroll',()=>{bar.classList.toggle('stuck',scrollY>bar.offsetTop+2);
+ topBtn.classList.toggle('show',scrollY>900);},{passive:true});
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+render();
+/* 头图里的期数锚点：先清筛选再定位 */
+document.querySelector('.rescue').addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#ep"]');if(!a)return;e.preventDefault();
+ q.value='';curCat='全部';
+ chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.cat==='全部'));render();
+ requestAnimationFrame(()=>{const t=$(a.getAttribute('href').slice(1));
+  if(t){t.scrollIntoView({behavior:'smooth',block:'center'});
+   t.animate([{boxShadow:'0 0 0 4px #f59e0b'},{boxShadow:'0 0 0 0 transparent'}],{duration:1600});}});});
+});
+</script></body></html>
