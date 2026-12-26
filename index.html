@@ -87,7 +87,7 @@ input:focus{border-color:var(--amber);box-shadow:0 0 0 5px #f59e0b26}
 .count b{color:var(--amber-d)}
 /* ---------- 卡片 ---------- */
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(318px,1fr));gap:18px;padding:18px 0 44px}
-.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
+.card{scroll-margin-top:190px;position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
  border-radius:var(--r);padding:20px 20px 18px;display:flex;flex-direction:column;gap:9px;
  box-shadow:var(--shadow);animation:rise .45s both}
 @keyframes rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
@@ -98,7 +98,7 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(318px,1fr));gap:
 .ep{background:var(--ink);color:#fde68a;font-weight:800;font-size:12.5px;border-radius:8px;padding:4px 9px;letter-spacing:.04em}
 .cat{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink2)}
 .cat i{width:8px;height:8px;border-radius:50%;background:var(--cat,#f59e0b)}
-.stars{margin-left:auto;color:var(--amber);font-size:14px;letter-spacing:2px;white-space:nowrap}
+.stars{margin-left:auto;flex:0 0 auto;color:var(--amber);font-size:14px;letter-spacing:2px;white-space:nowrap}
 .stars .off{color:#e7d5b5}
 .stars b{color:var(--amber-d);letter-spacing:0;font-size:12.5px;margin-left:3px}
 .card h2{margin:2px 0 0;font-size:20px;line-height:1.38;font-weight:850;position:relative}
@@ -133,8 +133,15 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(318px,1fr));gap:
 .dl{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;box-shadow:0 12px 22px -12px #ea580ccc}
 .dl:hover{filter:brightness(1.06)}
 .dl[disabled]{background:#efe4cf;color:#a08b74;box-shadow:none;cursor:not-allowed}
-.subrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.subrow.three{grid-template-columns:1fr 1fr 1fr}
+.subrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px}
+.btn{min-width:0;overflow-wrap:anywhere}
+.ghost[disabled]{opacity:.55;cursor:not-allowed}
+.preview{border-color:#f59e0b!important;background:#fef3c7!important;color:#92400e!important}
+.inforow{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+.inforow span{background:#fff8ec;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.ep{text-decoration:none}
+.bvrow button{margin-left:auto;border:0;background:none;color:var(--amber-d);font-weight:800;cursor:pointer;font-size:12px;padding:2px 0;white-space:nowrap}
+.count,.empty h3{overflow-wrap:anywhere}
 .ghost{background:#fff;border-color:var(--line2);color:var(--ink);padding:11px 6px;font-size:13.5px;font-weight:700}
 .ghost:hover{border-color:var(--amber);color:var(--amber-d)}
 .ghost.playing{background:var(--ink);color:#fde68a;border-color:var(--ink)}
@@ -171,8 +178,15 @@ footer a{color:var(--amber-d);font-weight:700;text-decoration:none}
  main{grid-template-columns:1fr;gap:15px;padding-top:14px}
  .card{padding:18px 17px 16px}
  .stat{padding:8px 13px}.stat b{font-size:18px}
- .subrow.three{grid-template-columns:1fr 1fr 1fr}
- .ghost{font-size:13px;padding:12px 4px}
+ .subrow{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+ .ghost{font-size:13px;padding:12px 6px}
+ .card{scroll-margin-top:132px}
+ .bar{top:0}
+ .bar.stuck .quick,.bar.stuck .count{display:none}
+ .bar.stuck{padding-top:8px;padding-bottom:6px}
+ .bar.stuck input{padding-top:11px;padding-bottom:11px}
+ .bar.stuck .chips{margin-top:6px}
+ .bar.stuck .chip{padding:6px 12px;font-size:13.5px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
@@ -214,13 +228,16 @@ footer a{color:var(--amber-d);font-weight:700;text-decoration:none}
 </div>
 <div id="toast" role="status"></div>
 <button id="top" aria-label="回到顶部">↑</button>
-<script src="data.js?v=20261226c" defer></script>
+<script src="data.js?v=20261226-1852" defer></script>
 <script defer>
 addEventListener('DOMContentLoaded',()=>{
 const data=window.TOOLS||[],$=id=>document.getElementById(id);
 const list=$('list'),q=$('q'),chips=$('chips'),count=$('count'),toast=$('toast'),clearBtn=$('clear');
 let curCat='全部',timer;
 const CATCOLOR={'下载加速':'#ea580c','文件处理':'#0891b2','电脑急救':'#dc2626','AI免费工具':'#7c3aed','生活实用':'#16a34a'};
+const META={40:['Windows 微信','无下载'],39:['Windows / 手机','以官方页为准'],38:['网页 / App','无下载'],37:['Windows / 手机','以官方页为准'],36:['Android','约1.2MB'],35:['Windows','安装包1.35G'],34:['Windows / 手机','以官方页为准'],33:['网页','免安装'],32:['Windows 10/11','以官方页为准'],31:['电脑','以官方页为准'],30:['Android','以官方页为准'],29:['Windows','约5MB'],28:['电脑终端','pip安装'],27:['网页','免安装'],26:['网页云端','免安装'],25:['网页','免安装'],24:['电脑','仓库待恢复'],23:['Windows','以官方页为准'],22:['电脑 / 在线','以官方页为准'],21:['电脑','以官方页为准'],20:['浏览器扩展','以官方页为准'],19:['Windows','以官方页为准'],18:['电脑 / 服务器','以官方页为准'],17:['电脑','以官方页为准'],16:['手机 + 电脑','以官方页为准']};
+const isPreview=d=>d.publish&&Date.now()<Date.parse(d.publish);
+const pubLabel=d=>{const t=new Date(d.publish),now=new Date();const day=t.toDateString()===now.toDateString()?'今晚':(t-now<48*3600e3?'明晚':(t.getMonth()+1)+'月'+t.getDate()+'日');return '预告 · '+day+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+'公开';};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('stEp').textContent=data.length+' 期';
 /* 分类 */
@@ -243,32 +260,35 @@ function showToast(t){toast.textContent=t;toast.classList.add('show');clearTimeo
 async function copyText(t){try{await navigator.clipboard.writeText(t);showToast('已复制：'+t);}
  catch{const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();
   try{document.execCommand('copy');showToast('已复制：'+t);}catch{showToast('复制失败，长按手动复制：'+t);}ta.remove();}}
-const hay=d=>(d._h??=(d.name+' 第'+d.ep+'期 '+d.ep+' '+d.bv+' '+d.cat+' '+d.desc+' '+(d.kw||'')+' '+((d.tutorial||[]).join(' '))).toLowerCase());
+const hay=d=>(d._h??=(d.name+' 第'+d.ep+'期 ep'+d.ep+' '+d.bv+' '+d.cat+' '+d.desc+' '+d.weak+' '+(d.note||'')+' '+(d.dlLabel||'')+' '+(d.dl2Label||'')+' '+(d.kw||'')+' '+((d.tutorial||[]).join(' '))+' '+((d.plats||[]).map(x=>x.name+x.status).join(' '))+' '+(META[d.ep]||[]).join(' ')).toLowerCase());
 const ico={
  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/></svg>',
  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
  ext:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4 11 13"/><path d="M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>',
  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>'};
 function card(d,i){
- const stars=d.stars?`<span class="stars" title="推荐 ${d.stars} 星">${'★'.repeat(d.stars)}<span class="off">${'☆'.repeat(5-d.stars)}</span><b>${d.stars}星</b></span>`:'';
+ const preview=isPreview(d);
+ const stars=d.stars?`<span class="stars" title="推荐 ${d.stars} 星">${'★'.repeat(d.stars)}<span class="off">${'☆'.repeat(5-d.stars)}</span><b>${d.stars}星</b></span>`:'<span class="stars" title="本期未评星"><span class="off">☆☆☆☆☆</span><b>未评星</b></span>';
  const dl=d.dl?`<a class="btn dl" href="${esc(d.dl)}" target="_blank" rel="noopener">${ico.dl}${esc(d.dlLabel)}</a>`
               :`<button class="btn dl" disabled>${esc(d.dlLabel)}</button>`;
- const subs=[`<button class="btn ghost" data-watch="${esc(d.bv)}">${ico.play}站内看教程</button>`,
+ const subs=preview?[`<button class="btn ghost" disabled>${ico.play}未公开，暂不能看</button>`,`<button class="btn ghost" disabled>${ico.ext}公开后再去B站</button>`]
+ :[`<button class="btn ghost" data-watch="${esc(d.bv)}">${ico.play}站内看教程</button>`,
   `<a class="btn ghost" href="https://www.bilibili.com/video/${esc(d.bv)}" target="_blank" rel="noopener">${ico.ext}去B站看</a>`];
  if(d.dl2)subs.push(`<a class="btn ghost" href="${esc(d.dl2)}" target="_blank" rel="noopener">${ico.dl}${esc(d.dl2Label)}</a>`);
  const cv=d.copyText||d.dl;
  if(cv)subs.push(`<button class="btn ghost" data-copy="${esc(cv)}">${ico.copy}${esc(d.copyLabel||'复制地址')}</button>`);
  return `<article class="card" id="ep${d.ep}" style="--cat:${CATCOLOR[d.cat]||'#f59e0b'};animation-delay:${Math.min(i,11)*45}ms">
  <span class="epghost" aria-hidden="true">${d.ep}</span>
- <div class="meta"><span class="ep">第${d.ep}期</span><span class="cat"><i></i>${esc(d.cat)}</span>${stars}</div>
+ <div class="meta"><a class="ep" href="#ep${d.ep}" title="本期链接">第${d.ep}期</a>${preview?`<span class="ep preview">${pubLabel(d)}</span>`:d.publish?'<span class="ep preview">已公开</span>':''}<span class="cat"><i></i>${esc(d.cat)}</span>${stars}</div>
  <h2>${esc(d.name)}</h2>
  <p class="desc">${esc(d.desc)}</p>
  <p class="weak"><b>短板照实：</b>${esc(d.weak)}</p>
- ${d.note?`<p class="note">${esc(d.note)}</p>`:''}
+ ${preview?`<p class="note">${pubLabel(d)}，现在点播放会显示不存在；先看下面文字教程和下载，公开后这里自动能看。</p>`:''}${d.note?`<p class="note">${esc(d.note)}</p>`:''}
+ <div class="inforow"><span>平台：${esc((META[d.ep]||['以视频为准'])[0])}</span><span>大小：${esc((META[d.ep]||[])[1]||'以官方页为准')}</span><span>链接核验：2026-12-26</span></div>
  ${d.plats?`<div class="platsrow">${d.plats.map(pl=>pl.url?`<a class="plat${pl.status==='审核中'?' review':''}" href="${esc(pl.url)}" target="_blank" rel="noopener">${esc(pl.name)} <b>${esc(pl.status)}</b></a>`:`<span class="plat unknown">${esc(pl.name)} <b>${esc(pl.status)}</b></span>`).join('')}</div>`:''}
  ${d.tutorial?`<div class="tut"><button type="button" class="tut-head" data-tut aria-expanded="false"><span class="book">📖</span><span class="tt">文字教程：照着做</span><span class="hint">下载·使用 ${d.tutorial.length}步 · 点开</span><span class="chev">▾</span></button><div class="tut-body"><ol>${d.tutorial.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><p class="foot">步骤按本期视频整理，界面细节以视频为准；下载只认下面官方按钮。</p></div></div>`:''}
- <div class="bvrow">${esc(d.bv)}</div>
- <div class="actions">${dl}<div class="subrow${subs.length>2?' three':''}">${subs.join('')}</div>
+ <div class="bvrow"><span>${esc(d.bv)}</span><button type="button" data-anchor="${d.ep}">复制本期链接</button></div>
+ <div class="actions">${dl}<div class="subrow">${subs.join('')}</div>
  <div class="player" id="p-${esc(d.bv)}"></div></div></article>`;}
 function render(){
  const s=q.value.trim().toLowerCase(),words=s?s.split(/\s+/):[];
@@ -287,9 +307,13 @@ list.onclick=e=>{
  const th=e.target.closest('[data-tut]');
  if(th){const box=th.closest('.tut'),open=box.classList.toggle('open');th.setAttribute('aria-expanded',open);const h=th.querySelector('.hint');if(h)h.textContent=h.textContent.replace(open?'点开':'点收起',open?'点收起':'点开');return;}
  const w=e.target.closest('[data-watch]');
- if(w){const bv=w.dataset.watch,box=$('p-'+bv),open=box.classList.toggle('open');
+ if(w){const bv=w.dataset.watch,box=$('p-'+bv),willOpen=!box.classList.contains('open');
+  document.querySelectorAll('.player.open').forEach(x=>{x.classList.remove('open');x.innerHTML='';});
+  document.querySelectorAll('[data-watch].playing').forEach(x=>{x.classList.remove('playing');x.innerHTML=ico.play+'站内看教程';});
+  const open=willOpen;box.classList.toggle('open',open);
   box.innerHTML=open?`<iframe loading="lazy" src="https://player.bilibili.com/player.html?bvid=${bv}&page=1&high_quality=1&danmaku=0" allowfullscreen scrolling="no" title="教程视频"></iframe>`:'';
   w.innerHTML=open?'收起教程':ico.play+'站内看教程';w.classList.toggle('playing',open);return;}
+ const an=e.target.closest('[data-anchor]');if(an){copyText(location.origin+location.pathname+'#ep'+an.dataset.anchor);return;}
  const c=e.target.closest('[data-copy]');if(c)copyText(c.dataset.copy);};
 let deb;q.oninput=()=>{clearTimeout(deb);deb=setTimeout(render,110);};
 clearBtn.onclick=()=>{q.value='';render();q.focus();};
@@ -299,13 +323,17 @@ addEventListener('scroll',()=>{bar.classList.toggle('stuck',scrollY>bar.offsetTo
  topBtn.classList.toggle('show',scrollY>900);},{passive:true});
 topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 render();
-/* 头图里的期数锚点：先清筛选再定位 */
-document.querySelector('.rescue').addEventListener('click',e=>{
- const a=e.target.closest('a[href^="#ep"]');if(!a)return;e.preventDefault();
+/* 单期锚点：直达链接/头图/期数徽标都先清筛选再定位，避开吸顶栏 */
+function gotoEp(id,smooth=true){const t=$(id);if(!t)return false;
+ t.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'});
+ t.animate([{boxShadow:'0 0 0 4px #f59e0b'},{boxShadow:'0 0 0 0 transparent'}],{duration:1600});return true;}
+function gotoHash(smooth=true){const m=location.hash.match(/^#ep(\d+)$/);if(!m)return;
  q.value='';curCat='全部';
  chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.cat==='全部'));render();
- requestAnimationFrame(()=>{const t=$(a.getAttribute('href').slice(1));
-  if(t){t.scrollIntoView({behavior:'smooth',block:'center'});
-   t.animate([{boxShadow:'0 0 0 4px #f59e0b'},{boxShadow:'0 0 0 0 transparent'}],{duration:1600});}});});
+ requestAnimationFrame(()=>gotoEp('ep'+m[1],smooth));}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#ep"]');if(!a)return;
+ e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));gotoHash();});
+addEventListener('hashchange',()=>gotoHash());
+gotoHash(false);
 });
 </script></body></html>
