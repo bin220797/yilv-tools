@@ -228,14 +228,14 @@ footer a{color:var(--amber-d);font-weight:700;text-decoration:none}
 </div>
 <div id="toast" role="status"></div>
 <button id="top" aria-label="回到顶部">↑</button>
-<script src="data.js?v=20261228-0843" defer></script>
+<script src="data.js?v=20261229-2026" defer></script>
 <script defer>
 addEventListener('DOMContentLoaded',()=>{
 const data=window.TOOLS||[],$=id=>document.getElementById(id);
 const list=$('list'),q=$('q'),chips=$('chips'),count=$('count'),toast=$('toast'),clearBtn=$('clear');
 let curCat='全部',timer;
 const CATCOLOR={'下载加速':'#ea580c','文件处理':'#0891b2','电脑急救':'#dc2626','AI免费工具':'#7c3aed','生活实用':'#16a34a'};
-const META={40:['Windows 微信','无下载'],39:['Windows / 手机','以官方页为准'],38:['网页 / App','无下载'],37:['Windows / 手机','以官方页为准'],36:['Android','约1.2MB'],35:['Windows','安装包1.35G'],34:['Windows / 手机','以官方页为准'],33:['网页','免安装'],32:['Windows 10/11','以官方页为准'],31:['电脑','以官方页为准'],30:['Android','以官方页为准'],29:['Windows','约5MB'],28:['电脑终端','pip安装'],27:['网页','免安装'],26:['网页云端','免安装'],25:['网页','免安装'],24:['电脑','仓库待恢复'],23:['Windows','以官方页为准'],22:['电脑 / 在线','以官方页为准'],21:['电脑','以官方页为准'],20:['浏览器扩展','以官方页为准'],19:['Windows','以官方页为准'],18:['电脑 / 服务器','以官方页为准'],17:['电脑','以官方页为准'],16:['手机 + 电脑','以官方页为准']};
+const META={42:['网页 Notebook','无下载'],41:['手机','无下载'],40:['Windows 微信','无下载'],39:['Windows / 手机','以官方页为准'],38:['网页 / App','无下载'],37:['Windows / 手机','以官方页为准'],36:['Android','约1.2MB'],35:['Windows','安装包1.35G'],34:['Windows / 手机','以官方页为准'],33:['网页','免安装'],32:['Windows 10/11','以官方页为准'],31:['电脑','以官方页为准'],30:['Android','以官方页为准'],29:['Windows','约5MB'],28:['电脑终端','pip安装'],27:['网页','免安装'],26:['网页云端','免安装'],25:['网页','免安装'],24:['电脑','仓库待恢复'],23:['Windows','以官方页为准'],22:['电脑 / 在线','以官方页为准'],21:['电脑','以官方页为准'],20:['浏览器扩展','以官方页为准'],19:['Windows','以官方页为准'],18:['电脑 / 服务器','以官方页为准'],17:['电脑','以官方页为准'],16:['手机 + 电脑','以官方页为准']};
 const isPreview=d=>d.publish&&Date.now()<Date.parse(d.publish);
 const pubLabel=d=>{const t=new Date(d.publish),now=new Date();const day=t.toDateString()===now.toDateString()?'今晚':(t-now<48*3600e3?'明晚':(t.getMonth()+1)+'月'+t.getDate()+'日');return '预告 · '+day+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+'公开';};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -271,7 +271,7 @@ function card(d,i){
  const stars=d.stars?`<span class="stars" title="推荐 ${d.stars} 星">${'★'.repeat(d.stars)}<span class="off">${'☆'.repeat(5-d.stars)}</span><b>${d.stars}星</b></span>`:'<span class="stars" title="本期未评星"><span class="off">☆☆☆☆☆</span><b>未评星</b></span>';
  const dl=d.dl?`<a class="btn dl" href="${esc(d.dl)}" target="_blank" rel="noopener">${ico.dl}${esc(d.dlLabel)}</a>`
               :`<button class="btn dl" disabled>${esc(d.dlLabel)}</button>`;
- const subs=preview?[`<button class="btn ghost" disabled>${ico.play}未公开，暂不能看</button>`,`<button class="btn ghost" disabled>${ico.ext}公开后再去B站</button>`]
+ const subs=d.returned?[`<button class="btn ghost" disabled>${ico.play}已退回，仅自见</button>`,`<button class="btn ghost" disabled>${ico.ext}旧链接不再推</button>`]:preview?[`<button class="btn ghost" disabled>${ico.play}未公开，暂不能看</button>`,`<button class="btn ghost" disabled>${ico.ext}公开后再去B站</button>`]
  :[`<button class="btn ghost" data-watch="${esc(d.bv)}">${ico.play}站内看教程</button>`,
   `<a class="btn ghost" href="https://www.bilibili.com/video/${esc(d.bv)}" target="_blank" rel="noopener">${ico.ext}去B站看</a>`];
  if(d.dl2)subs.push(`<a class="btn ghost" href="${esc(d.dl2)}" target="_blank" rel="noopener">${ico.dl}${esc(d.dl2Label)}</a>`);
@@ -279,7 +279,7 @@ function card(d,i){
  if(cv)subs.push(`<button class="btn ghost" data-copy="${esc(cv)}">${ico.copy}${esc(d.copyLabel||'复制地址')}</button>`);
  return `<article class="card" id="ep${d.ep}" style="--cat:${CATCOLOR[d.cat]||'#f59e0b'};animation-delay:${Math.min(i,11)*45}ms">
  <span class="epghost" aria-hidden="true">${d.ep}</span>
- <div class="meta"><a class="ep" href="#ep${d.ep}" title="本期链接">${d.ep>0?'第'+d.ep+'期':'早期视频'}</a>${preview?`<span class="ep preview">${pubLabel(d)}</span>`:d.publish?'<span class="ep preview">已公开</span>':''}<span class="cat"><i></i>${esc(d.cat)}</span>${stars}</div>
+ <div class="meta"><a class="ep" href="#ep${d.ep}" title="本期链接">${d.ep>0?'第'+d.ep+'期':'早期视频'}</a>${d.returned?'<span class="ep preview">退回仅自见</span>':preview?`<span class="ep preview">${pubLabel(d)}</span>`:d.publish?'<span class="ep preview">已公开</span>':''}<span class="cat"><i></i>${esc(d.cat)}</span>${stars}</div>
  <h2>${esc(d.name)}</h2>
  <p class="desc">${esc(d.desc)}</p>
  <p class="weak"><b>短板照实：</b>${esc(d.weak)}</p>
